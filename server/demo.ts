@@ -33,14 +33,23 @@ export async function demoProxy(value: unknown, rawKey: string | undefined, upst
       const fail = (message: string) => { send(`data: ${JSON.stringify({ error: { message } })}\n\n`); controller.close() }
       send(': queued\n\n')
       const keepAlive = setInterval(() => send(': waiting\n\n'), 5000)
-      let response: Response
-      try {
-        response = await fetch(`${upstream}/chat/completions`, {
-          method: 'POST',
-          headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', Accept: 'text/event-stream' },
-          body: JSON.stringify({ model, messages: clean, stream: true, max_tokens: 8192 }),
-        })
-      } catch {
+      // NVIDIA's free tier sometimes answers 429 or 5xx when busy; retry quietly before giving up.
+      let response: Response | null = null
+      for (let attempt = 0; attempt < 4; attempt++) {
+        if (attempt) await new Promise((resolve) => setTimeout(resolve, 4000 * attempt))
+        try {
+          response = await fetch(`${upstream}/chat/completions`, {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', Accept: 'text/event-stream' },
+            body: JSON.stringify({ model, messages: clean, stream: true, max_tokens: 8192 }),
+          })
+        } catch {
+          response = null
+          continue
+        }
+        if (response.ok || ![429, 500, 502, 503, 504].includes(response.status)) break
+      }
+      if (!response) {
         clearInterval(keepAlive)
         return fail('Could not reach NVIDIA. Wait a moment and press Resume.')
       }
@@ -48,7 +57,7 @@ export async function demoProxy(value: unknown, rawKey: string | undefined, upst
       if (!response.ok || !response.body) {
         return fail(response.status === 429 ? 'The demo panel is busy (rate limit). Wait a minute and press Resume, or use your own key.'
           : response.status === 401 || response.status === 403 ? `The demo key was refused by NVIDIA (${response.status}${key.startsWith('nvapi-') ? '' : ', and it does not look like an nvapi- key'}). Use your own key instead.`
-          : `NVIDIA returned ${response.status}. Press Resume to try again.`)
+          : `NVIDIA is busy (${response.status}). Wait a moment and press Resume; finished replies are kept.`)
       }
       const reader = response.body.getReader()
       for (;;) {
