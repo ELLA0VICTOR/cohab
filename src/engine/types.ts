@@ -1,5 +1,5 @@
 export type ProviderId =
-  | 'openrouter' | 'openai' | 'anthropic' | 'gemini' | 'xai' | 'groq' | 'mistral' | 'deepseek' | 'nvidia' | 'ollama' | 'custom'
+  | 'demo' | 'openrouter' | 'openai' | 'anthropic' | 'gemini' | 'xai' | 'groq' | 'mistral' | 'deepseek' | 'nvidia' | 'ollama' | 'custom'
   | 'cli-codex' | 'cli-claude' | 'cli-grok'
 
 export type Panelist = {

@@ -24,10 +24,10 @@ export function defaultPanel(clis: string[]): PanelConfig {
   const panelists = clis.length >= 2
     ? clis.map((cli, index) => ({ ...makePanelist(`cli-${cli}` as ProviderId, 'default', cli[0].toUpperCase() + cli.slice(1), index), id: cli }))
     : [
-        // Free OpenRouter models from three vendors (checked on openrouter.ai/models?max_price=0, 10 Dec 2026).
-        makePanelist('openrouter', 'nvidia/nemotron-3-ultra-550b-a55b:free', 'Nemotron', 0),
-        makePanelist('openrouter', 'google/gemma-4-31b-it:free', 'Gemma', 1),
-        makePanelist('openrouter', 'meta/muse-ember-1.1:free', 'Muse', 2),
+        // Three vendors on the demo panel, so a visitor can run Cohab with no key (models listed at integrate.api.nvidia.com/v1/models, 10 Dec 2026).
+        makePanelist('demo', 'nvidia/nemotron-3-ultra-550b-a55b', 'Nemotron', 0),
+        makePanelist('demo', 'mistralai/mistral-large-4-1t-a52b', 'Mistral', 1),
+        makePanelist('demo', 'z-ai/glm-5.3-flash', 'GLM', 2),
       ]
   return { panelists, chair: panelists[0].id, ideasEach: 1, debateRounds: 1, revote: true, rule: 'unanimous', review: true }
 }

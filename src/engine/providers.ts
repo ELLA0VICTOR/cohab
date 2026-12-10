@@ -15,6 +15,7 @@ export type ProviderPreset = {
 // Every preset except Anthropic and the local CLIs speaks the OpenAI chat-completions format.
 // Model IDs are editable: providers rename models often, so the default is only a starting point.
 export const presets: ProviderPreset[] = [
+  { id: 'demo', label: 'Cohab demo (no key needed)', short: 'Cohab demo', kind: 'openai', baseUrl: '/api/demo', model: 'nvidia/nemotron-3-ultra-550b-a55b', needsKey: false, note: 'Runs free on Cohab\'s own NVIDIA key, so anyone can try a live panel. Model IDs: nvidia/nemotron-3-ultra-550b-a55b, mistralai/mistral-large-4-1t-a52b or z-ai/glm-5.3-flash. Shared and rate-limited; add your own key for heavy use.' },
   { id: 'openrouter', label: 'OpenRouter', kind: 'openai', baseUrl: 'https://openrouter.ai/api/v1', model: 'nvidia/nemotron-3-ultra-550b-a55b:free', needsKey: true, keyHint: 'sk-or-…', note: 'Create a free key at openrouter.ai/keys. One key covers every OpenRouter model; IDs ending in :free cost nothing but are rate-limited.' },
   { id: 'openai', label: 'OpenAI', kind: 'openai', baseUrl: 'https://api.openai.com/v1', model: 'gpt-5-mini', needsKey: true, keyHint: 'sk-…' },
   { id: 'anthropic', label: 'Anthropic', kind: 'anthropic', baseUrl: 'https://api.anthropic.com/v1', model: 'claude-sonnet-5-5', needsKey: true, keyHint: 'sk-ant-…' },
@@ -23,7 +24,7 @@ export const presets: ProviderPreset[] = [
   { id: 'groq', label: 'Groq', kind: 'openai', baseUrl: 'https://api.groq.com/openai/v1', model: 'llama-3.3-70b-versatile', needsKey: true, keyHint: 'gsk_…', note: 'Free tier with rate limits.' },
   { id: 'mistral', label: 'Mistral', kind: 'openai', baseUrl: 'https://api.mistral.ai/v1', model: 'mistral-large-latest', needsKey: true },
   { id: 'deepseek', label: 'DeepSeek', kind: 'openai', baseUrl: 'https://api.deepseek.com', model: 'deepseek-chat', needsKey: true },
-  { id: 'nvidia', label: 'NVIDIA NIM', short: 'NVIDIA', kind: 'openai', baseUrl: 'https://integrate.api.nvidia.com/v1', model: 'nvidia/llama-3.3-nemotron-super-49b-v1', needsKey: true, keyHint: 'nvapi-…', note: 'Keys from build.nvidia.com. NVIDIA may refuse calls made straight from a browser; if Test connection fails, run this model through OpenRouter instead.' },
+  { id: 'nvidia', label: 'NVIDIA NIM', short: 'NVIDIA', kind: 'openai', baseUrl: 'https://integrate.api.nvidia.com/v1', model: 'nvidia/nemotron-3-ultra-550b-a55b', needsKey: true, keyHint: 'nvapi-…', note: 'Keys from build.nvidia.com. NVIDIA may refuse calls made straight from a browser; if Test connection fails, run this model through OpenRouter instead.' },
   { id: 'ollama', label: 'Ollama (local)', short: 'Ollama', kind: 'openai', baseUrl: 'http://localhost:11434/v1', model: 'llama3.2', needsKey: false, note: 'Start Ollama with OLLAMA_ORIGINS set to this page\'s origin.' },
   { id: 'custom', label: 'Any OpenAI-compatible API', short: 'Custom API', kind: 'openai', baseUrl: '', model: '', needsKey: false, note: 'LM Studio, vLLM, Together, Fireworks, a proxy, or anything else that serves /chat/completions.' },
   { id: 'cli-codex', label: 'Codex CLI (signed in)', short: 'Codex CLI', kind: 'cli', baseUrl: '', model: 'default', needsKey: false, note: 'Runs through the local relay with your saved sign-in. Can search the web.' },

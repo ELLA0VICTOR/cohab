@@ -2,7 +2,8 @@ import { spawn, spawnSync } from 'node:child_process'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { join } from 'node:path'
 import { createInterface } from 'node:readline'
-import type { Plugin } from 'vite'
+import { loadEnv, type Plugin } from 'vite'
+import { demoProxy } from './demo.ts'
 
 // Local-only bridge: lets the browser engine use the Codex, Claude and Grok CLIs with their saved sign-ins.
 // It only exists under `vite` / `vite preview` on this machine; the hosted build has no server at all.
@@ -38,6 +39,7 @@ async function body(req: IncomingMessage) {
 
 export function cohab(): Plugin {
   let root = process.cwd()
+  let env: Record<string, string> = {}
   let clis: string[] | null = null
   const python = () => process.env.COHAB_PYTHON || 'python'
   const script = () => join(root, 'hackathon-relay', 'complete.py')
@@ -96,6 +98,13 @@ export function cohab(): Plugin {
       })
       return
     }
+    if (pathname === '/api/demo/chat/completions' && req.method === 'POST') {
+      // Same demo panel as the hosted function; the key comes from .env.local (NVIDIA_API_KEY).
+      const response = await demoProxy(await body(req), env.NVIDIA_API_KEY, env.COHAB_DEMO_UPSTREAM || undefined)
+      res.writeHead(response.status, Object.fromEntries(response.headers))
+      if (response.body) for await (const chunk of response.body as unknown as AsyncIterable<Uint8Array>) res.write(chunk)
+      return res.end()
+    }
     throw new RequestError(404, 'Route not found.')
   }
 
@@ -110,7 +119,7 @@ export function cohab(): Plugin {
 
   return {
     name: 'cohab-local-relay',
-    configResolved(config) { root = config.root },
+    configResolved(config) { root = config.root; env = loadEnv(config.mode, config.root, '') },
     configureServer(server) { server.middlewares.use(middleware) },
     configurePreviewServer(server) { server.middlewares.use(middleware) },
   }
