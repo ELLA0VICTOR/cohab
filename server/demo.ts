@@ -6,6 +6,9 @@ export const demoModels = [
   'nvidia/nemotron-3-ultra-550b-a55b',
   'mistralai/mistral-large-4-1t-a52b',
   'z-ai/glm-5.3-flash',
+  'minimaxai/minimax-m3.1-flash',
+  'moonshotai/kimi-k3.1-pro',
+  'google/gemma-3-12b-it',
 ]
 
 const UPSTREAM = 'https://integrate.api.nvidia.com/v1'
