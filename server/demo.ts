@@ -14,7 +14,8 @@ const MAX_PROMPT = 400_000
 const error = (status: number, message: string) =>
   new Response(JSON.stringify({ error: { message } }), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } })
 
-export async function demoProxy(value: unknown, key: string | undefined, upstream = UPSTREAM): Promise<Response> {
+export async function demoProxy(value: unknown, rawKey: string | undefined, upstream = UPSTREAM): Promise<Response> {
+  const key = rawKey?.trim().replace(/^["']|["']$/g, '')
   if (!key) return error(503, 'The demo panel is not set up on this server. Use your own key instead.')
   if (!value || typeof value !== 'object') return error(400, 'Send a JSON request.')
   const { model, messages } = value as { model?: unknown; messages?: unknown }
@@ -36,7 +37,7 @@ export async function demoProxy(value: unknown, key: string | undefined, upstrea
   if (!response.ok) {
     const status = response.status === 401 || response.status === 403 ? 503 : response.status
     const message = status === 429 ? 'The demo panel is busy (rate limit). Wait a minute and press Resume, or use your own key.'
-      : status === 503 ? 'The demo key was refused by NVIDIA. Use your own key instead.'
+      : status === 503 ? `The demo key was refused by NVIDIA (${response.status}${key.startsWith('nvapi-') ? '' : ', and it does not look like an nvapi- key'}). Use your own key instead.`
       : `NVIDIA returned ${response.status}.`
     return error(status, message)
   }
