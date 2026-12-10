@@ -18,7 +18,7 @@
   <img alt="NVIDIA Nemotron" src="https://img.shields.io/badge/NVIDIA-NEMOTRON-76B900?style=for-the-badge&logo=nvidia&logoColor=76B900&labelColor=24292f" />
   <img alt="Local CLIs" src="https://img.shields.io/badge/CODEX_%C2%B7_CLAUDE_%C2%B7_GROK-CLI_RELAY-8A8A93?style=for-the-badge&labelColor=24292f" />
   <img alt="Python 3" src="https://img.shields.io/badge/PYTHON-3-3776AB?style=for-the-badge&logo=python&logoColor=white&labelColor=24292f" />
-  <img alt="No backend" src="https://img.shields.io/badge/BACKEND-NONE-F7F7F8?style=for-the-badge&labelColor=24292f" />
+  <img alt="No key needed" src="https://img.shields.io/badge/TRY_IT-NO_KEY_NEEDED-F7F7F8?style=for-the-badge&labelColor=24292f" />
 </p>
 
 **AI models that must agree before you act.**
@@ -88,7 +88,7 @@ It started as a tool for one recurring, high-stakes choice: which project to bui
    - click each model node and choose a provider, a model ID and your key;
    - press **Run panel**.
 
-The default panel is three free OpenRouter models, so one free key from [openrouter.ai/keys](https://openrouter.ai/keys) runs everything.
+**Run it live, still with no key:** the default panel (Nemotron, Mistral Large and Kimi) runs on Cohab's own free NVIDIA key. Press **Run panel** and watch them work. NVIDIA's free tier is slow, so a full live run takes roughly 10 to 15 minutes; if a model is busy, press *Resume* and finished replies are kept. With your own key (OpenRouter, OpenAI, Anthropic and others) it runs at that provider's speed.
 
 ---
 
@@ -212,7 +212,7 @@ sequenceDiagram
     Run->>UI: event "response" with a stable key
 ```
 
-The hosted build is static files. There is no Cohab server: the browser calls each provider directly with the user's own key.
+The hosted build is static files plus one small function for the no-key demo panel. With your own key, the browser calls the provider directly.
 
 ---
 
@@ -269,20 +269,21 @@ Every reply is stored as an event with a stable key (`research:codex`, `ballot:1
 
 | Provider | How | Notes |
 | --- | --- | --- |
-| OpenRouter | OpenAI-compatible, streamed | **Default.** One free key covers every model; IDs ending in `:free` cost nothing but are rate-limited |
+| Cohab demo | Server function (`api/demo`) to NVIDIA | **Default.** No key needed; three models, shared and rate-limited |
+| OpenRouter | OpenAI-compatible, streamed | One free key covers every model; IDs ending in `:free` cost nothing but are rate-limited |
 | OpenAI, Google Gemini, xAI Grok, Groq, Mistral, DeepSeek | OpenAI-compatible, streamed | Called from the browser with your key |
 | NVIDIA NIM | OpenAI-compatible, streamed | `nvapi-` keys from build.nvidia.com. NVIDIA may refuse browser calls; then use Nemotron through OpenRouter |
 | Anthropic | Messages API, streamed | Uses Anthropic's browser-access header |
 | Ollama, LM Studio, vLLM, any OpenAI-compatible URL | Custom base URL | Local servers must allow this page's origin (CORS) |
 | Codex, Claude Code and Grok CLIs | Local relay, `npm run dev` only | Uses your saved CLI sign-ins and can search the web |
 
-The default panel is three free OpenRouter models from three vendors:
+The default panel runs with no key, on Cohab's demo key for three NVIDIA-hosted models from three vendors (provider *Cohab demo*). The key stays on the server, and the server function accepts only these models:
 
 | Role | Model |
 | --- | --- |
-| Chair | `nvidia/nemotron-3-ultra-550b-a55b:free` |
-| Panelist | `google/gemma-4-31b-it:free` |
-| Panelist | `meta/muse-ember-1.1:free` |
+| Chair | `nvidia/nemotron-3-ultra-550b-a55b` (NVIDIA) |
+| Panelist | `mistralai/mistral-large-4-1t-a52b` (Mistral) |
+| Panelist | `moonshotai/kimi-k3.1-pro` (Moonshot) |
 
 Model IDs are free text because providers rename models often.
 
@@ -396,7 +397,7 @@ Built with Claude Code as a coding assistant.
 
 ## Privacy and security
 
-- **No Cohab server.** The hosted build is static files only.
+- **One tiny server function.** The hosted build is static files plus `api/demo`, which holds the demo key and forwards only the three demo models to NVIDIA.
 - **Keys stay in your browser:** session storage, or local storage if you tick *Remember keys on this device*. Each key is sent only to the provider it belongs to.
 - **Sessions are saved in your browser.** Export one as JSON to replay anywhere, or as a Markdown transcript.
 - **The local relay** exists only under `npm run dev` on your own machine, and runs only the three known CLIs.
