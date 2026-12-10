@@ -24,22 +24,40 @@ export async function demoProxy(value: unknown, rawKey: string | undefined, upst
   const clean = messages.map((message) => ({ role: (message as { role?: unknown }).role === 'system' ? 'system' : 'user', content: String((message as { content?: unknown }).content ?? '') }))
   if (clean.reduce((total, message) => total + message.content.length, 0) > MAX_PROMPT) return error(413, 'The prompt is too long for the demo panel.')
 
-  let response: Response
-  try {
-    response = await fetch(`${upstream}/chat/completions`, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', Accept: 'text/event-stream' },
-      body: JSON.stringify({ model, messages: clean, stream: true, max_tokens: 8192 }),
-    })
-  } catch {
-    return error(502, 'Could not reach NVIDIA. Try again in a moment.')
-  }
-  if (!response.ok) {
-    const status = response.status === 401 || response.status === 403 ? 503 : response.status
-    const message = status === 429 ? 'The demo panel is busy (rate limit). Wait a minute and press Resume, or use your own key.'
-      : status === 503 ? `The demo key was refused by NVIDIA (${response.status}${key.startsWith('nvapi-') ? '' : ', and it does not look like an nvapi- key'}). Use your own key instead.`
-      : `NVIDIA returned ${response.status}.`
-    return error(status, message)
-  }
-  return new Response(response.body, { status: 200, headers: { 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-store' } })
+  // Answer at once and keep the connection alive: NVIDIA's free queue can take longer than the
+  // host's 25-second first-byte limit. The reply streams through as soon as it starts.
+  const encoder = new TextEncoder()
+  const stream = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      const send = (text: string) => controller.enqueue(encoder.encode(text))
+      const fail = (message: string) => { send(`data: ${JSON.stringify({ error: { message } })}\n\n`); controller.close() }
+      send(': queued\n\n')
+      const keepAlive = setInterval(() => send(': waiting\n\n'), 5000)
+      let response: Response
+      try {
+        response = await fetch(`${upstream}/chat/completions`, {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', Accept: 'text/event-stream' },
+          body: JSON.stringify({ model, messages: clean, stream: true, max_tokens: 8192 }),
+        })
+      } catch {
+        clearInterval(keepAlive)
+        return fail('Could not reach NVIDIA. Wait a moment and press Resume.')
+      }
+      clearInterval(keepAlive)
+      if (!response.ok || !response.body) {
+        return fail(response.status === 429 ? 'The demo panel is busy (rate limit). Wait a minute and press Resume, or use your own key.'
+          : response.status === 401 || response.status === 403 ? `The demo key was refused by NVIDIA (${response.status}${key.startsWith('nvapi-') ? '' : ', and it does not look like an nvapi- key'}). Use your own key instead.`
+          : `NVIDIA returned ${response.status}. Press Resume to try again.`)
+      }
+      const reader = response.body.getReader()
+      for (;;) {
+        const { value, done } = await reader.read()
+        if (done) break
+        controller.enqueue(value)
+      }
+      controller.close()
+    },
+  })
+  return new Response(stream, { status: 200, headers: { 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-store' } })
 }
