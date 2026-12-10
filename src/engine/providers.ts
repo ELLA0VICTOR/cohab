@@ -15,7 +15,7 @@ export type ProviderPreset = {
 // Every preset except Anthropic and the local CLIs speaks the OpenAI chat-completions format.
 // Model IDs are editable: providers rename models often, so the default is only a starting point.
 export const presets: ProviderPreset[] = [
-  { id: 'demo', label: 'Cohab demo (no key needed)', short: 'Cohab demo', kind: 'openai', baseUrl: '/api/demo', model: 'nvidia/nemotron-3-ultra-550b-a55b', needsKey: false, note: 'Runs free on Cohab\'s own NVIDIA key, so anyone can try a live panel. Model IDs: nvidia/nemotron-3-ultra-550b-a55b, mistralai/mistral-large-4-1t-a52b or z-ai/glm-5.3-flash. Shared and rate-limited; add your own key for heavy use.' },
+  { id: 'demo', label: 'Cohab demo (no key needed)', short: 'Cohab demo', kind: 'openai', baseUrl: '/api/demo', model: 'nvidia/nemotron-3-ultra-550b-a55b', needsKey: false, note: 'Runs free on Cohab\'s own NVIDIA key, so anyone can try a live panel. Model IDs: nvidia/nemotron-3-ultra-550b-a55b, mistralai/mistral-large-4-1t-a52b or moonshotai/kimi-k3.1-pro. Shared and rate-limited; add your own key for heavy use.' },
   { id: 'openrouter', label: 'OpenRouter', kind: 'openai', baseUrl: 'https://openrouter.ai/api/v1', model: 'nvidia/nemotron-3-ultra-550b-a55b:free', needsKey: true, keyHint: 'sk-or-…', note: 'Create a free key at openrouter.ai/keys. One key covers every OpenRouter model; IDs ending in :free cost nothing but are rate-limited.' },
   { id: 'openai', label: 'OpenAI', kind: 'openai', baseUrl: 'https://api.openai.com/v1', model: 'gpt-5-mini', needsKey: true, keyHint: 'sk-…' },
   { id: 'anthropic', label: 'Anthropic', kind: 'anthropic', baseUrl: 'https://api.anthropic.com/v1', model: 'claude-sonnet-5-5', needsKey: true, keyHint: 'sk-ant-…' },

@@ -24,10 +24,10 @@ export function defaultPanel(clis: string[]): PanelConfig {
   const panelists = clis.length >= 2
     ? clis.map((cli, index) => ({ ...makePanelist(`cli-${cli}` as ProviderId, 'default', cli[0].toUpperCase() + cli.slice(1), index), id: cli }))
     : [
-        // Three vendors on the demo panel, so a visitor can run Cohab with no key (models listed at integrate.api.nvidia.com/v1/models, 10 Dec 2026).
+        // Three vendors on the demo panel, so a visitor can run Cohab with no key (each answered through the hosted proxy on 10 Dec 2026).
         makePanelist('demo', 'nvidia/nemotron-3-ultra-550b-a55b', 'Nemotron', 0),
         makePanelist('demo', 'mistralai/mistral-large-4-1t-a52b', 'Mistral', 1),
-        makePanelist('demo', 'z-ai/glm-5.3-flash', 'GLM', 2),
+        makePanelist('demo', 'moonshotai/kimi-k3.1-pro', 'Kimi', 2),
       ]
   return { panelists, chair: panelists[0].id, ideasEach: 1, debateRounds: 1, revote: true, rule: 'unanimous', review: true }
 }
