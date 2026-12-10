@@ -1,0 +1,55 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+
+:root {
+  color-scheme: dark;
+  font-family: 'Geist Variable', 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+
+  /* Neutral graphite: no hue in the chrome, so the model colours carry meaning. */
+  --bg: #0b0c0e;
+  --panel: #111316;
+  --raised: #16191d;
+  --hover: #1c2025;
+  --press: #22272d;
+  --line: #22262b;
+  --line-strong: #2e3339;
+  --text: #e6e8eb;
+  --text-2: #a3a9b2;
+  --text-3: #737a85;
+  --mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+
+  /* Semantic states, used only for state. */
+  --ok: #5bd49a;
+  --warn: #efb85a;
+  --bad: #f07a7a;
+  --info: #8ab4ff;
+
+  --radius: 8px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body { min-width: 320px; margin: 0; overflow: hidden; }
+button { cursor: pointer; font: inherit; color: inherit; }
+button:disabled { cursor: default; }
+input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 1.5px solid var(--text); outline-offset: 2px; }
+::selection { background: #8ab4ff40; color: #fff; }
+::placeholder { color: var(--text-3); opacity: 1; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #2a2f35; border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-track { background: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
