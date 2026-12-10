@@ -26,7 +26,7 @@
 A panel of models from different providers researches your question alone, cross-examines each other and votes in secret.<br />
 A decision is recorded only when the votes pass your rule with no blocker. When they split, you see why, and you make the call.
 
-[Try it](#try-it) · [How it works](#how-it-works) · [Workflow canvas](#the-workflow-canvas) · [Architecture](#architecture) · [Agreement rule](#the-agreement-rule) · [Models](#models) · [Run it](#run-it)
+**[Live app](https://trycohab.vercel.app)** · [Try it](#try-it) · [How it works](#how-it-works) · [Workflow canvas](#the-workflow-canvas) · [Architecture](#architecture) · [Agreement rule](#the-agreement-rule) · [Models](#models) · [Run it](#run-it)
 
 <img src="docs/assets/workflow.png" alt="Cohab workflow canvas after a unanimous decision" width="100%" />
 
@@ -78,7 +78,7 @@ It started as a tool for one recurring, high-stakes choice: which project to bui
 
 ## Try it
 
-**Fastest path, no keys:** open the live app. It starts on a recorded session of real replies from Codex, Claude and Grok, played back like a video. Nothing to install.
+**Fastest path, no keys:** open **[trycohab.vercel.app](https://trycohab.vercel.app)**. It starts on a recorded session of real replies from Codex, Claude and Grok, played back like a video. Nothing to install.
 
 1. **Watch.** The recording plays by itself. Use the speed button or the timeline, or skip to the end.
 2. **Inspect.** Click any node on the canvas to read exactly what that model said. *Show prompts* in the transcript shows what each model was asked.

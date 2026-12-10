@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
 import type { Panelist, SessionEvent } from '../engine/types'
 import { stageLabels } from '../engine/types'
 import { ModelMark, PanelMark, YouMark } from './Marks'
@@ -7,7 +8,7 @@ import { ModelMark, PanelMark, YouMark } from './Marks'
 export function Markdown({ text }: { text: string }) {
   return (
     <div className="markdown">
-      <ReactMarkdown skipHtml components={{ a: ({ href, children }) => {
+      <ReactMarkdown skipHtml remarkPlugins={[remarkGfm]} components={{ a: ({ href, children }) => {
         if (!href || !/^https?:\/\//i.test(href)) return <span>{children}</span>
         return <a href={href} target="_blank" rel="noreferrer">{children}</a>
       } }}>{text}</ReactMarkdown>

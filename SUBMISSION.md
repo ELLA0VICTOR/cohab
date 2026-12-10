@@ -1,6 +1,6 @@
 # Cohab: AI models that must agree before you act
 
-**Try it:** `<hosted URL>` (opens on a recorded session, no key or sign-up needed) · **Code:** `<repo URL>` · **Video:** `<video URL>`
+**Try it:** https://trycohab.vercel.app (opens on a recorded session, no key or sign-up needed) · **Code:** https://github.com/ELLA0VICTOR/cohab · **Video:** `<video URL>`
 
 ## The idea
 
